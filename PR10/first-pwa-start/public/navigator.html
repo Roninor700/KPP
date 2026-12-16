@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web API navigator</title>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: 20px auto; padding: 0 10px; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #f2f2f2; }
+    code { background: #eee; padding: 0 3px; }
+    .ok { color: green; } .no { color: #c00; }
+  </style>
+</head>
+<body>
+  <h1>Інтерфейс Web API <code>navigator</code></h1>
+  <p>Об'єкт <code>window.navigator</code> (інтерфейс <code>Navigator</code>) містить інформацію про браузер
+    і пристрій користувача та дає доступ до API пристрою: Service Worker, геолокації, буфера обміну,
+    медіапристроїв тощо. Таблиця нижче будується скриптом у поточному браузері.</p>
+  <p><a href="/">← на головну</a></p>
+  <table>
+    <thead><tr><th>Властивість / метод</th><th>Значення в цьому браузері</th><th>Опис</th></tr></thead>
+    <tbody id="nav-table"></tbody>
+  </table>
+  <h2>Перевірка</h2>
+  <button id="geo">navigator.geolocation.getCurrentPosition()</button>
+  <button id="vibrate">navigator.vibrate(200)</button>
+  <button id="share">navigator.share()</button>
+  <pre id="result"></pre>
+  <script src="/src/js/navigator.js"></script>
+</body>
+</html>
