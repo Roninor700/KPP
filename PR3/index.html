@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Практична робота №3 — КПП</title>
+  <style>
+    body { font-family: Consolas, monospace; background:#1e1e1e; color:#ddd; padding:20px; }
+    h1 { color:#efa; font-family: sans-serif; }
+    #out div { padding:2px 0; border-bottom:1px solid #333; white-space:pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Практична робота №3</h1>
+  <p>Результати виводяться нижче та в консоль (F12).</p>
+  <div id="out"></div>
+  <script>
+    // Дублюємо console.log на сторінку
+    const _log = console.log;
+    console.log = (...a) => {
+      _log(...a);
+      const d = document.createElement('div');
+      d.textContent = a.map(x => x instanceof Map ? 'Map {' + [...x].map(([k,v]) => k + ' => ' + v).join(', ') + '}'
+        : typeof x === 'object' ? JSON.stringify(x) : String(x)).join(' ');
+      document.getElementById('out').appendChild(d);
+    };
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
